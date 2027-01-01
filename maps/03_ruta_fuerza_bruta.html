@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4a7f6ba91783df47fe55c2e4bd81aa35 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;width:min(560px,72vw);background:rgba(255,255,255,.96);padding:13px 20px;border-radius:12px;box-shadow:0 3px 18px rgba(16,42,67,.14);border:1px solid #d9e2ec;text-align:center;font-family:Arial;pointer-events:none"><div style="font-size:17px;font-weight:700;color:#102A43">Ruta óptima · Fuerza bruta</div><div style="font-size:11px;color:#627D98;margin-top:4px">Distancia total calculada: 2.687 km</div></div>
+    <div style="position:fixed;bottom:24px;right:24px;z-index:9999;background:rgba(255,255,255,.97);border:1px solid #d9e2ec;border-radius:11px;padding:12px 15px;min-width:190px;box-shadow:0 3px 16px #102a4326;font:12px Arial;color:#243B53"><b style="font-size:13px;color:#102A43">Leyenda</b><div style="display:flex;gap:8px;align-items:center;margin:7px 0"><span style="width:24px;border-top:4px solid #2878B8"></span><span>Ruta · 2.687 km</span></div><div style="display:flex;gap:8px;align-items:center;margin:7px 0"><span style="width:24px;border-top:4px solid #D94B4B"></span><span>Inicio / retorno</span></div><div style="border-top:1px solid #e6edf3;margin-top:9px;padding-top:8px;color:#627D98;font-size:10px">Los números indican el orden de los tramos.</div></div>
+    
+            <div class="folium-map" id="map_4a7f6ba91783df47fe55c2e4bd81aa35" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4a7f6ba91783df47fe55c2e4bd81aa35 = L.map(
+                "map_4a7f6ba91783df47fe55c2e4bd81aa35",
+                {
+                    center: [6.5, -74.3],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+
+            
+
+        
+    
+            var tile_layer_5e9025baadf51d052426c5091a751c54 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5e9025baadf51d052426c5091a751c54.addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var circle_marker_13620c1f9a1b203f70d421b0c3abe465 = L.circleMarker(
+                [4.6097, -74.0817],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#D94B4B", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            circle_marker_13620c1f9a1b203f70d421b0c3abe465.bindTooltip(
+                `<div>
+                     Bogotá
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_beed9bbe44e5bc325db9875c32fbe01f = L.marker(
+                [4.7097, -73.9817],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_18e9eb85db77a2d8cdb7be944fc6e8fc = L.divIcon({
+  "html": "\u003cdiv style=\"font:600 12px Arial;color:#243B53;text-shadow:0 1px 2px white,1px 0 2px white;white-space:nowrap\"\u003eBogot\u00e1\u003c/div\u003e",
+  "iconSize": [130, 22],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_beed9bbe44e5bc325db9875c32fbe01f.setIcon(div_icon_18e9eb85db77a2d8cdb7be944fc6e8fc);
+            
+    
+            var circle_marker_85a22c388bab7954c8057e20f3faee3b = L.circleMarker(
+                [6.2476, -75.5658],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2878B8", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            circle_marker_85a22c388bab7954c8057e20f3faee3b.bindTooltip(
+                `<div>
+                     Medellín
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d79c9bc25c35a1ef87621f9cbe3c773f = L.marker(
+                [6.3476, -75.4658],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_5673d82d26873aee4fc084e21ca8f512 = L.divIcon({
+  "html": "\u003cdiv style=\"font:600 12px Arial;color:#243B53;text-shadow:0 1px 2px white,1px 0 2px white;white-space:nowrap\"\u003eMedell\u00edn\u003c/div\u003e",
+  "iconSize": [130, 22],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_d79c9bc25c35a1ef87621f9cbe3c773f.setIcon(div_icon_5673d82d26873aee4fc084e21ca8f512);
+            
+    
+            var circle_marker_eca1fca62cb13a676b9e32e249dae4f2 = L.circleMarker(
+                [3.4516, -76.532],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2878B8", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            circle_marker_eca1fca62cb13a676b9e32e249dae4f2.bindTooltip(
+                `<div>
+                     Cali
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6f3c1574dfdcd18f688d31c67294296e = L.marker(
+                [3.5516, -76.432],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_ccd3acd2acf7bbd45ea8648b11c42e1b = L.divIcon({
+  "html": "\u003cdiv style=\"font:600 12px Arial;color:#243B53;text-shadow:0 1px 2px white,1px 0 2px white;white-space:nowrap\"\u003eCali\u003c/div\u003e",
+  "iconSize": [130, 22],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_6f3c1574dfdcd18f688d31c67294296e.setIcon(div_icon_ccd3acd2acf7bbd45ea8648b11c42e1b);
+            
+    
+            var circle_marker_6549faabcefc7f70f3800f1da13eb340 = L.circleMarker(
+                [10.9639, -74.7964],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2878B8", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            circle_marker_6549faabcefc7f70f3800f1da13eb340.bindTooltip(
+                `<div>
+                     Barranquilla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_43d50bfda6a5007d7719a950fa09bd7b = L.marker(
+                [11.0639, -74.69640000000001],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_d073f4989ce73e7238c1c848f19c2222 = L.divIcon({
+  "html": "\u003cdiv style=\"font:600 12px Arial;color:#243B53;text-shadow:0 1px 2px white,1px 0 2px white;white-space:nowrap\"\u003eBarranquilla\u003c/div\u003e",
+  "iconSize": [130, 22],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_43d50bfda6a5007d7719a950fa09bd7b.setIcon(div_icon_d073f4989ce73e7238c1c848f19c2222);
+            
+    
+            var circle_marker_fef86276007b5eac28006c8aa71e4d96 = L.circleMarker(
+                [10.391, -75.4794],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2878B8", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            circle_marker_fef86276007b5eac28006c8aa71e4d96.bindTooltip(
+                `<div>
+                     Cartagena
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f43e907c179bef5b9b8b7680d6d82c0e = L.marker(
+                [10.491, -75.3794],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_98a1fc08aa844d6ad83f34f45e97edec = L.divIcon({
+  "html": "\u003cdiv style=\"font:600 12px Arial;color:#243B53;text-shadow:0 1px 2px white,1px 0 2px white;white-space:nowrap\"\u003eCartagena\u003c/div\u003e",
+  "iconSize": [130, 22],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_f43e907c179bef5b9b8b7680d6d82c0e.setIcon(div_icon_98a1fc08aa844d6ad83f34f45e97edec);
+            
+    
+            var poly_line_ad35707a6b778d2c8ce69a85aed94cf1 = L.polyline(
+                [[4.6097, -74.0817], [10.9639, -74.7964]],
+                {"bubblingMouseEvents": true, "color": "#2878B8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2878B8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+        var popup_3f203b87496721c965d195e253f5d596 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b78c23051a2a97122544a1ee98fa4585 = $(`<div id="html_b78c23051a2a97122544a1ee98fa4585" style="width: 100.0%; height: 100.0%;"><b>Tramo 1</b><br>Bogotá → Barranquilla<br>1009 km</div>`)[0];
+                popup_3f203b87496721c965d195e253f5d596.setContent(html_b78c23051a2a97122544a1ee98fa4585);
+            
+        
+
+        poly_line_ad35707a6b778d2c8ce69a85aed94cf1.bindPopup(popup_3f203b87496721c965d195e253f5d596)
+        ;
+
+        
+    
+    
+            poly_line_ad35707a6b778d2c8ce69a85aed94cf1.bindTooltip(
+                `<div>
+                     1. Bogotá → Barranquilla: 1009 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_823de0fc437cb05f3c987d55f89efcf5 = L.marker(
+                [7.7868, -74.43905000000001],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_9149b2f0272d5f02ee7eafd80f24a556 = L.divIcon({
+  "html": "\u003cdiv style=\"width:23px;height:23px;border-radius:50%;background:#2878B8;border:2px solid white;box-shadow:0 1px 5px #102a4340;color:white;text-align:center;line-height:21px;font:700 11px Arial\"\u003e1\u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+                marker_823de0fc437cb05f3c987d55f89efcf5.setIcon(div_icon_9149b2f0272d5f02ee7eafd80f24a556);
+            
+    
+            var poly_line_cc6be033ef28ffb4d3b098965b3bb859 = L.polyline(
+                [[10.9639, -74.7964], [10.391, -75.4794]],
+                {"bubblingMouseEvents": true, "color": "#2878B8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2878B8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+        var popup_7ad99ff38c0479efd8e0a3039d8aaf7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca664dfc8168da42627cdd287119fec2 = $(`<div id="html_ca664dfc8168da42627cdd287119fec2" style="width: 100.0%; height: 100.0%;"><b>Tramo 2</b><br>Barranquilla → Cartagena<br>122 km</div>`)[0];
+                popup_7ad99ff38c0479efd8e0a3039d8aaf7f.setContent(html_ca664dfc8168da42627cdd287119fec2);
+            
+        
+
+        poly_line_cc6be033ef28ffb4d3b098965b3bb859.bindPopup(popup_7ad99ff38c0479efd8e0a3039d8aaf7f)
+        ;
+
+        
+    
+    
+            poly_line_cc6be033ef28ffb4d3b098965b3bb859.bindTooltip(
+                `<div>
+                     2. Barranquilla → Cartagena: 122 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c818e3c82a241cd89ce8bbd734135cfb = L.marker(
+                [10.67745, -75.1379],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_4d58b75b34178be771518b181a02631c = L.divIcon({
+  "html": "\u003cdiv style=\"width:23px;height:23px;border-radius:50%;background:#2878B8;border:2px solid white;box-shadow:0 1px 5px #102a4340;color:white;text-align:center;line-height:21px;font:700 11px Arial\"\u003e2\u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+                marker_c818e3c82a241cd89ce8bbd734135cfb.setIcon(div_icon_4d58b75b34178be771518b181a02631c);
+            
+    
+            var poly_line_dd9d03c5dc04056670afae393cf2cbff = L.polyline(
+                [[10.391, -75.4794], [6.2476, -75.5658]],
+                {"bubblingMouseEvents": true, "color": "#2878B8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2878B8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+        var popup_8f38891e67a2d6dce5991f4e9fe840cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e2ad9ef8891aae28ca07e9fa86789ea = $(`<div id="html_7e2ad9ef8891aae28ca07e9fa86789ea" style="width: 100.0%; height: 100.0%;"><b>Tramo 3</b><br>Cartagena → Medellín<br>656 km</div>`)[0];
+                popup_8f38891e67a2d6dce5991f4e9fe840cf.setContent(html_7e2ad9ef8891aae28ca07e9fa86789ea);
+            
+        
+
+        poly_line_dd9d03c5dc04056670afae393cf2cbff.bindPopup(popup_8f38891e67a2d6dce5991f4e9fe840cf)
+        ;
+
+        
+    
+    
+            poly_line_dd9d03c5dc04056670afae393cf2cbff.bindTooltip(
+                `<div>
+                     3. Cartagena → Medellín: 656 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cba32827aa277f4a4633e0b0ccfceb82 = L.marker(
+                [8.3193, -75.5226],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_44fa0c74e305765ce24dd3cdeb0c9201 = L.divIcon({
+  "html": "\u003cdiv style=\"width:23px;height:23px;border-radius:50%;background:#2878B8;border:2px solid white;box-shadow:0 1px 5px #102a4340;color:white;text-align:center;line-height:21px;font:700 11px Arial\"\u003e3\u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+                marker_cba32827aa277f4a4633e0b0ccfceb82.setIcon(div_icon_44fa0c74e305765ce24dd3cdeb0c9201);
+            
+    
+            var poly_line_485ed4ed3fdb4a749f981d4260aac984 = L.polyline(
+                [[6.2476, -75.5658], [3.4516, -76.532]],
+                {"bubblingMouseEvents": true, "color": "#2878B8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2878B8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+        var popup_47e030e7c817b455e6b248e9f8e2a9c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d028393ed0c8ab7eb247b9a1d4e817b7 = $(`<div id="html_d028393ed0c8ab7eb247b9a1d4e817b7" style="width: 100.0%; height: 100.0%;"><b>Tramo 4</b><br>Medellín → Cali<br>439 km</div>`)[0];
+                popup_47e030e7c817b455e6b248e9f8e2a9c9.setContent(html_d028393ed0c8ab7eb247b9a1d4e817b7);
+            
+        
+
+        poly_line_485ed4ed3fdb4a749f981d4260aac984.bindPopup(popup_47e030e7c817b455e6b248e9f8e2a9c9)
+        ;
+
+        
+    
+    
+            poly_line_485ed4ed3fdb4a749f981d4260aac984.bindTooltip(
+                `<div>
+                     4. Medellín → Cali: 439 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_131dc1719f0ba569e0bb1938d96a3b5e = L.marker(
+                [4.849600000000001, -76.0489],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_8947fe7f692dbbe7fda7d16478966335 = L.divIcon({
+  "html": "\u003cdiv style=\"width:23px;height:23px;border-radius:50%;background:#2878B8;border:2px solid white;box-shadow:0 1px 5px #102a4340;color:white;text-align:center;line-height:21px;font:700 11px Arial\"\u003e4\u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+                marker_131dc1719f0ba569e0bb1938d96a3b5e.setIcon(div_icon_8947fe7f692dbbe7fda7d16478966335);
+            
+    
+            var poly_line_3c51fa82a9527f2da280a2ab1e3c4b76 = L.polyline(
+                [[3.4516, -76.532], [4.6097, -74.0817]],
+                {"bubblingMouseEvents": true, "color": "#2878B8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2878B8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+        var popup_c3bd73e44c6f3f482f643a32a9458cee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aedd339cf7acd4c9f162f19c2a4514d7 = $(`<div id="html_aedd339cf7acd4c9f162f19c2a4514d7" style="width: 100.0%; height: 100.0%;"><b>Tramo 5</b><br>Cali → Bogotá<br>461 km</div>`)[0];
+                popup_c3bd73e44c6f3f482f643a32a9458cee.setContent(html_aedd339cf7acd4c9f162f19c2a4514d7);
+            
+        
+
+        poly_line_3c51fa82a9527f2da280a2ab1e3c4b76.bindPopup(popup_c3bd73e44c6f3f482f643a32a9458cee)
+        ;
+
+        
+    
+    
+            poly_line_3c51fa82a9527f2da280a2ab1e3c4b76.bindTooltip(
+                `<div>
+                     5. Cali → Bogotá: 461 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e8d2faca267c87a56ec168486aeac0ed = L.marker(
+                [4.03065, -75.30685],
+                {
+}
+            ).addTo(map_4a7f6ba91783df47fe55c2e4bd81aa35);
+        
+    
+            var div_icon_74b517d924374430dfbf5a9ac5964e41 = L.divIcon({
+  "html": "\u003cdiv style=\"width:23px;height:23px;border-radius:50%;background:#2878B8;border:2px solid white;box-shadow:0 1px 5px #102a4340;color:white;text-align:center;line-height:21px;font:700 11px Arial\"\u003e5\u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+                marker_e8d2faca267c87a56ec168486aeac0ed.setIcon(div_icon_74b517d924374430dfbf5a9ac5964e41);
+            
+    
+            map_4a7f6ba91783df47fe55c2e4bd81aa35.fitBounds(
+                [[4.6097, -74.0817], [10.9639, -74.7964], [10.391, -75.4794], [6.2476, -75.5658], [3.4516, -76.532], [4.6097, -74.0817]],
+                {"padding": [45, 45]}
+            );
+        
+</script>
+</html>
